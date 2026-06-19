@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Find Portal | SRKR Engineering College</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-search-location"></i> Lost And Found Portal
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" id="nav-home" class="active" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" id="nav-items" onclick="showSection('items')">Browse Items</a></li>
+                <li><a href="#" id="nav-report" onclick="showSection('report')">Report Item</a></li>
+                <li><a href="#" id="nav-about" onclick="showSection('about')">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>SRKR Lost and Found Management System</h1>
+                <p>Welcome to the official student portal to report lost items or claim found belongings inside the campus environment.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('items')">View All Items</button>
+                    <button class="btn btn-secondary" onclick="showSection('report')">Report Lost/Found</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card" onclick="showSection('items')">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Active Registry</h3>
+                    <p>Check the real-time student database for items currently misplaced on campus.</p>
+                </div>
+                <div class="feature-card" onclick="showSection('report')">
+                    <i class="fas fa-edit"></i>
+                    <h3>Quick Reporting</h3>
+                    <p>Fill out a simple form to immediately notify other students about found objects.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="items" class="section">
+            <div class="section-header">
+                <h2>Lost & Found Item Directory</h2>
+                <div class="filter-controls">
+                    <input type="text" id="searchInput" placeholder="Search by item name..." onkeyup="filterItems()">
+                    <select id="statusFilter" onchange="filterItems()">
+                        <option value="ALL">All Items</option>
+                        <option value="LOST">Lost</option>
+                        <option value="FOUND">Found</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="item-grid" id="item-display-container"></div>
+        </section>
+
+        <section id="report" class="section">
+            <div class="form-container">
+                <h2>Submit Item Report</h2>
+                <p style="color: #666; margin-bottom: 20px;">Please provide accurate details so students can claim their properties.</p>
+                
+                <form id="reportForm" onsubmit="submitNewItem(event)">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentPhone">Mobile Number</label>
+                            <input type="tel" id="studentPhone" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentEmail">Email ID</label>
+                            <input type="email" id="studentEmail" placeholder="student@srkrec.edu.in" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemName">Item Name</label>
+                            <input type="text" id="itemName" placeholder="e.g., Fastrack Watch, College ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemStatus">Report Type</label>
+                            <select id="itemStatus" required>
+                                <option value="LOST">I Lost This Item</option>
+                                <option value="FOUND">I Found This Item</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemDesc">Item Description & Location</label>
+                        <textarea id="itemDesc" placeholder="Describe the item color, condition, and where it was lost/found..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit to Database</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="about-card">
+                <h2>Project Information</h2>
+                <p>The Campus Find Portal is an interactive, centralized web platform engineered to streamline and digitize the process of reporting, searching, and retrieving lost or found items within a university campus ecosystem. In a dense educational environment, dynamic assets such as electronics, identification cards, watches, and notebooks are frequently misplaced. Traditional methods of recovery rely on physical notice boards or scattered social media groups, which lack transparency, structural order, and longevity.</p>
+                
+            </div>
+        </section>
+    </div>
+
+    <div class="alert-toast" id="successToast">Report submitted successfully!</div>
+
+    <footer>
+        <p>&copy; 2026 S.R.K.R Engineering College (Autonomous) | Sasi Kumar Mulla</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
